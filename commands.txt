@@ -1,0 +1,37 @@
+AWS S3 LINUX PRACTICAL - COMMANDS
+
+1. Update Ubuntu:
+sudo apt update
+
+2. Install AWS CLI:
+sudo apt install -y awscli
+
+3. Check AWS CLI:
+aws --version
+
+4. Configure IAM profile:
+aws configure --profile linux-s3-user
+
+5. Verify AWS identity:
+aws sts get-caller-identity --profile linux-s3-user
+
+6. List S3 buckets:
+aws s3 ls --profile linux-s3-user
+
+7. Create a file:
+echo "My first S3 practical using Ubuntu Linux" > myfile.txt
+
+8. Upload file to S3:
+aws s3 cp myfile.txt s3://khushi-linux-practical/ --profile linux-s3-user
+
+9. List bucket objects:
+aws s3 ls s3://khushi-linux-practical/ --profile linux-s3-user
+
+10. Download file:
+aws s3 cp s3://khushi-linux-practical/myfile.txt downloaded.txt --profile linux-s3-user
+
+11. Verify downloaded content:
+cat downloaded.txt
+
+SECURITY:
+Never upload AWS access keys, secret keys, or private .pem files to GitHub.
